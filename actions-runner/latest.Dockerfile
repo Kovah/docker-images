@@ -27,10 +27,6 @@ RUN apt-get update \
         docker-ce-cli \
         docker-buildx-plugin \
         vault \
-    && ln -sf /opt/node/bin/node /usr/local/bin/node \
-    && ln -sf /opt/node/bin/npm /usr/local/bin/npm \
-    && ln -sf /opt/node/bin/npx /usr/local/bin/npx \
-    && ln -sf /opt/node/bin/corepack /usr/local/bin/corepack \
     && pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir "ansible==${ANSIBLE_VERSION}" \
     && pip install --no-cache-dir "ansible-lint==${ANSIBLE_LINT_VERSION}" \
@@ -49,6 +45,8 @@ RUN apt-get update \
        | sha256sum -c --ignore-missing \
     && tar -xzf fnox-lite-*.tar.gz --no-same-owner -C /usr/local/bin fnox \
     && rm fnox-lite-*.tar.gz
+
+ENV PATH="/opt/node/bin:${PATH}"
 
 RUN mkdir /app
 WORKDIR /app
