@@ -1,12 +1,14 @@
-FROM node:24-trixie-slim AS node
+FROM node:26-trixie-slim AS node
 
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 
-ARG ANSIBLE_VERSION=13.8.0
-ARG ANSIBLE_LINT_VERSION=26.10.1
-ARG FNOX_VERSION=1.50.0
+ARG ANSIBLE_VERSION=15.1.0
+ARG ANSIBLE_LINT_VERSION=26.11.1
+ARG FNOX_VERSION=1.54.0
 
 COPY --from=node /usr/local/ /opt/node/
+
+ENV PATH="/opt/node/bin:${PATH}"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
@@ -22,6 +24,7 @@ RUN apt-get update \
         wget \
         curl \
         jq \
+        libatomic1 \
         openssh-client \
         sshpass \
         docker-ce-cli \
@@ -40,13 +43,11 @@ RUN apt-get update \
     && cd /tmp \
     && curl -fsSLO "https://github.com/jdx/fnox/releases/download/v${FNOX_VERSION}/fnox-lite-$(uname -m)-unknown-linux-gnu.tar.gz" \
     && printf '%s\n' \
-         "533ad3f981c21c3d2cdd1f336c2e488261de4ed18d56d13d9ff2f039f42f011f  fnox-lite-x86_64-unknown-linux-gnu.tar.gz" \
-         "9b5209111d35cf29d260b6e313cd093d997f47d93ddca7a331ace20dc9fd7c62  fnox-lite-aarch64-unknown-linux-gnu.tar.gz" \
+         "22b6046d90c5bb9dbaee5e0e37a5007ea823166a0889905b470355b4e8f0a616  fnox-lite-x86_64-unknown-linux-gnu.tar.gz" \
+         "efbdbf037027ae04cdc3f78915308720ea2d5401b90c36e72735e192e33ecfdf  fnox-lite-aarch64-unknown-linux-gnu.tar.gz" \
        | sha256sum -c --ignore-missing \
     && tar -xzf fnox-lite-*.tar.gz --no-same-owner -C /usr/local/bin fnox \
     && rm fnox-lite-*.tar.gz
-
-ENV PATH="/opt/node/bin:${PATH}"
 
 RUN mkdir /app
 WORKDIR /app
