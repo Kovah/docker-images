@@ -28,26 +28,32 @@ Included packages/modules:
 
 ## Build steps
 
-### Prod Images
+Images are built with `make` and pushed to the registry for `linux/amd64` and `linux/arm64`. Run `make` to see all targets.
 
 ```bash
-docker buildx build --push --platform "linux/amd64,linux/arm64" -f php-prod/8.3.Dockerfile -t ghcr.io/kovah/docker-images/php:8.3 .
-docker buildx build --push --platform "linux/amd64,linux/arm64" -f php-prod/8.4.Dockerfile -t ghcr.io/kovah/docker-images/php:8.4 .
-docker buildx build --push --platform "linux/amd64,linux/arm64" -f php-prod/8.5.Dockerfile -t ghcr.io/kovah/docker-images/php:8.5 .
-docker buildx build --push --platform "linux/amd64,linux/arm64" -f php-prod/8.6.Dockerfile -t ghcr.io/kovah/docker-images/php:8.6 .
+# One image
+make php-8.5-prod          # php:8.5
+make php-8.5-dev           # php:8.5-dev
+make runner                # actions-runner:latest
+
+# Prod and dev image of one PHP version
+make php-8.5
+
+# Groups
+make php-prod              # all prod images
+make php-dev               # all dev images
+make php                   # all PHP images
+make all                   # all PHP images and the runner
 ```
 
-### Dev Images
+### Local build
+
+Pushing is the default. To build a single image for your own machine without pushing, load it into Docker:
 
 ```bash
-docker buildx build --push --platform "linux/amd64,linux/arm64" -f php-dev/8.3.Dockerfile -t ghcr.io/kovah/docker-images/php:8.3-dev .
-docker buildx build --push --platform "linux/amd64,linux/arm64" -f php-dev/8.4.Dockerfile -t ghcr.io/kovah/docker-images/php:8.4-dev .
-docker buildx build --push --platform "linux/amd64,linux/arm64" -f php-dev/8.5.Dockerfile -t ghcr.io/kovah/docker-images/php:8.5-dev .
-docker buildx build --push --platform "linux/amd64,linux/arm64" -f php-dev/8.6.Dockerfile -t ghcr.io/kovah/docker-images/php:8.6-dev .
+make php-8.5-prod PLATFORMS=linux/arm64 OUTPUT=--load
 ```
 
-### GitHub Actions Runner with Ansible
+`REGISTRY` can be overridden the same way.
 
-```bash
-docker buildx build --push --platform "linux/amd64,linux/arm64" -f actions-runner/latest.Dockerfile -t ghcr.io/kovah/docker-images/actions-runner:latest .
-```
+To add a new PHP version, create the Dockerfiles and ini files, then add the version to `PHP_VERSIONS` in the `Makefile`.
