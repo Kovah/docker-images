@@ -1,12 +1,12 @@
-# DOCKERFILE DEVELOPMENT
-FROM php:8.3.37-fpm
+FROM php:8.3.38-fpm
 
 RUN apt-get install debian-archive-keyring
 RUN apt-get update \
-    && apt-get install -y git sqlite3 mariadb-client libicu-dev libjpeg-dev libpng-dev libfreetype6-dev libpq-dev libzip-dev libwebp-dev \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install bcmath gd intl opcache pcntl sockets pdo_mysql pdo_pgsql zip \
+    && apt-get install -y git libavif-bin libavif-dev libbrotli-dev libcurl4-openssl-dev libfreetype6-dev libicu-dev libjpeg-dev libpng-dev libpq-dev libtidy-dev libwebp-dev libzip-dev mariadb-client postgresql-client pngquant sqlite3 webp-pixbuf-loader \
     && pecl install redis pcov xdebug \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp --with-avif \
+    && docker-php-ext-install -j"$(nproc)" bcmath bz2 calendar exif ftp gettext gd gmp intl opcache pcntl pdo_mysql pdo_pgsql sockets tidy zip \
+    && docker-php-ext-enable intl pcntl zip bcmath redis \
     && docker-php-source delete \
     && apt-get autoclean -y \
     && apt-get autoremove -y

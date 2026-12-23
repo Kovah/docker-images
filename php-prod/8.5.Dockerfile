@@ -1,4 +1,4 @@
-FROM php:8.5.13-fpm
+FROM php:8.5.14-fpm
 
 RUN apt-get install debian-archive-keyring
 RUN apt-get update \

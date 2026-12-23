@@ -1,4 +1,4 @@
-FROM php:8.3.37-fpm
+FROM php:8.3.38-fpm
 
 RUN apt-get install debian-archive-keyring
 RUN apt-get update \
@@ -11,7 +11,7 @@ RUN apt-get update \
     && apt-get autoclean -y \
     && apt-get autoremove -y
 
-COPY ./php-prod/files/php-8.4.ini /usr/local/etc/php/conf.d/docker-fpm.ini
+COPY ./php-prod/files/php-8.3.ini /usr/local/etc/php/conf.d/docker-fpm.ini
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
