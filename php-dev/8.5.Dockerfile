@@ -1,3 +1,5 @@
+FROM composer:2.11.4 AS composer
+
 FROM php:8.5.14-fpm
 
 RUN apt-get install debian-archive-keyring
@@ -13,7 +15,7 @@ RUN apt-get update \
 
 COPY ./php-dev/files/php-8.5.ini /usr/local/etc/php/conf.d/docker-fpm.ini
 
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 RUN mkdir /app
 WORKDIR /app

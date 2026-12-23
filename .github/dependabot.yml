@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  # Base images (FROM) and the composer build stage in all Dockerfiles.
+  # Dependabot only reads FROM lines, so every image must be a FROM stage.
+  - package-ecosystem: "docker"
+    directories:
+      - "/php-dev"
+      - "/php-prod"
+      - "/actions-runner"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # Each PHP Dockerfile is pinned to its own minor version (8.3, 8.4, ...).
+      # Only patch updates are wanted, new minors get their own Dockerfile.
+      - dependency-name: "php"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+
+  # ansible and ansible-lint in the Actions runner image
+  - package-ecosystem: "pip"
+    directory: "/actions-runner"
+    schedule:
+      interval: "weekly"

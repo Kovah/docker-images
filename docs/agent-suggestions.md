@@ -5,10 +5,15 @@
 - **Workaround:** none.
 - **Suggested fix:** confirm the intent. Either enable them, or document that users must enable them at runtime.
 
-### No CI and a bare Renovate config
-- **Problem/Suggestion:** images are built by hand (README commands). `renovate.json` only has the schema line, and version pins in the Dockerfiles and the fnox checksums are bumped by hand. `composer:latest` is not pinned.
-- **Workaround:** none.
-- **Suggested fix:** add `"extends": ["config:recommended"]` to Renovate, and consider pinning the composer image.
+### Two dependency bots, and no CI
+- **Problem/Suggestion:** images are built by hand (README commands). The repo now has both `renovate.json` (only the schema line, so effectively unused) and `.github/dependabot.yml`. Running both on one repo is confusing. Dependabot cannot see the fnox version or its checksums, apt packages, or pecl extensions.
+- **Workaround:** fnox is bumped by hand, including both SHA256 values.
+- **Suggested fix:** pick one bot. If Renovate is chosen, a regex manager can track fnox, otherwise delete `renovate.json`.
+
+### PHP 8.6 images: xdebug and pcov missing, base image is ZTS
+- **Problem/Suggestion:** `php:8.6.1-fpm` has no `pecl`, so the 8.6 images install redis with PIE. xdebug 3.5.3 requires PHP <8.6 and pcov 1.0.12 does not compile on 8.6, so `php-dev/8.6.Dockerfile` ships without them. The 8.6 base image is also a ZTS (thread-safe) build, while 8.5 is NTS. The PIE binary stays in the final image.
+- **Workaround:** dev 8.6 has redis only. The README says so.
+- **Suggested fix:** add `pie install xdebug/xdebug pecl/pcov` to the dev image once both support 8.6 (see the TODO in the Dockerfile). Decide if ZTS is acceptable for php-fpm.
 
 ### README labels the prod images as "Development"
 - **Problem/Suggestion:** in `README.md`, the second list "PHP 8 Development" (tags without `-dev`) should say Production.

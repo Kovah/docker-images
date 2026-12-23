@@ -2,11 +2,10 @@ FROM node:26-trixie-slim AS node
 
 FROM python:3.15-slim-trixie
 
-ARG ANSIBLE_VERSION=15.1.0
-ARG ANSIBLE_LINT_VERSION=26.11.1
 ARG FNOX_VERSION=1.54.0
 
 COPY --from=node /usr/local/ /opt/node/
+COPY actions-runner/requirements.txt /tmp/requirements.txt
 
 ENV PATH="/opt/node/bin:${PATH}"
 
@@ -31,8 +30,8 @@ RUN apt-get update \
         docker-buildx-plugin \
         vault \
     && pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir "ansible==${ANSIBLE_VERSION}" \
-    && pip install --no-cache-dir "ansible-lint==${ANSIBLE_LINT_VERSION}" \
+    && pip install --no-cache-dir -r /tmp/requirements.txt \
+    && rm /tmp/requirements.txt \
     && python --version \
     && pip --version \
     && ansible --version \

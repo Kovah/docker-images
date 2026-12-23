@@ -16,7 +16,7 @@ Included packages/modules:
   - v8.3 (ghcr.io/kovah/docker-images/php:8.3-dev)
   - v8.4 (ghcr.io/kovah/docker-images/php:8.4-dev)
   - v8.5 (ghcr.io/kovah/docker-images/php:8.5-dev)
-  - v8.6 (ghcr.io/kovah/docker-images/php:8.6-dev)
+  - v8.6 (ghcr.io/kovah/docker-images/php:8.6-dev), without xDebug and PCov until they support PHP 8.6
 - PHP 8 Development
   - v8.3 (ghcr.io/kovah/docker-images/php:8.3)
   - v8.4 (ghcr.io/kovah/docker-images/php:8.4)
